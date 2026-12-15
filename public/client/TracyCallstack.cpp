@@ -875,7 +875,7 @@ void DbgHelpInit()
     if( SetEnvironmentVariableA( "_NT_SYMBOL_PATH", buffer ) == FALSE ) SymError( "SetEnvironmentVariableA", GetLastError() );
  
     SymSetOptions( SymGetOptions() | SYMOPT_LOAD_LINES );
-    if( SymInitialize( GetCurrentProcess(), NULL, TRUE ) == FALSE )
+    if( SymInitialize( GetCurrentProcess(), NULL, FALSE ) == FALSE )
     {
         SymError( "SymInitialize", GetLastError() );
     }
